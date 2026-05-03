@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MNP 実践前の準備〜当日までの流れ</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green:    #0F6E56;
+    --green-mid:#1D9E75;
+    --green-lt: #5DCAA5;
+    --green-bg: #E1F5EE;
+    --blue:     #185FA5;
+    --blue-lt:  #E6F1FB;
+    --purple:   #3C3489;
+    --purple-lt:#EEEDFE;
+    --pink:     #72243E;
+    --pink-lt:  #FBEAF0;
+    --red:      #791F1F;
+    --red-lt:   #FCEBEB;
+    --amber:    #633806;
+    --amber-lt: #FAEEDA;
+    --gray:     #444441;
+    --gray-lt:  #F1EFE8;
+    --text:     #1a1a18;
+    --muted:    #6b6b68;
+    --border:   #e8e8e2;
+    --bg:       #f7f7f2;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ── HERO / THUMBNAIL ── */
+  .hero {
+    background: var(--green);
+    padding: 44px 40px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    right: -40px; top: -60px;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    background: var(--green-mid);
+    opacity: .22;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    left: -30px; bottom: -40px;
+    width: 150px; height: 150px;
+    border-radius: 50%;
+    background: var(--green-mid);
+    opacity: .16;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--green-lt);
+    color: #04342C;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 22px;
+    letter-spacing: .5px;
+  }
+  .hero-badge::before {
+    content: '';
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: #04342C;
+    opacity: .5;
+  }
+  .hero-title {
+    font-size: 46px;
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.1;
+    letter-spacing: -1.5px;
+  }
+  .hero-arrow {
+    display: block;
+    font-size: 28px;
+    color: #9FE1CB;
+    margin: 10px 0 6px;
+    line-height: 1;
+  }
+  .hero-divider {
+    width: 240px;
+    height: 2.5px;
+    background: var(--green-lt);
+    border-radius: 2px;
+    margin: 18px 0 16px;
+    opacity: .65;
+  }
+  .hero-steps {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .hero-step {
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #c8f0e3;
+    border: 1px solid rgba(159,225,203,.4);
+  }
+  .hero-step.active {
+    background: rgba(93,202,165,.35);
+    border-color: rgba(93,202,165,.6);
+    color: #fff;
+  }
+  .hero-dot {
+    width: 4px; height: 4px;
+    border-radius: 50%;
+    background: #9FE1CB;
+    opacity: .5;
+  }
+  .hero-sub {
+    margin-top: 16px;
+    font-size: 13px;
+    color: #9FE1CB;
+    opacity: .85;
+  }
+  /* phone mock */
+  .hero-phone {
+    position: absolute;
+    right: 44px; top: 32px;
+    width: 88px; height: 154px;
+    background: #085041;
+    border-radius: 14px;
+    border: 1.5px solid var(--green-lt);
+    padding: 12px 9px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+  }
+  .phone-screen {
+    width: 100%;
+    flex: 1;
+    background: #0F6E56;
+    border-radius: 5px;
+    padding: 8px 7px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .ph-line {
+    height: 5px;
+    border-radius: 3px;
+    background: #9FE1CB;
+    opacity: .55;
+  }
+  .ph-btn {
+    margin-top: auto;
+    background: rgba(93,202,165,.5);
+    border-radius: 4px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 8px;
+    color: #04342C;
+    font-weight: 700;
+  }
+  .ph-home {
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    border: 1.2px solid rgba(93,202,165,.6);
+  }
+
+  /* ── BODY ── */
+  .body {
+    padding: 28px 24px 36px;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--green);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--green-lt);
+    margin-bottom: 20px;
+  }
+
+  /* ── STEP CARDS ── */
+  .step-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 10px;
+    overflow: hidden;
+    transition: box-shadow .15s;
+  }
+  .step-header {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 14px 18px 12px;
+  }
+  .step-num {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .step-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+    line-height: 1.4;
+  }
+  .badge {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 20px;
+  }
+  .b-warn   { background: var(--amber-lt); color: var(--amber); }
+  .b-info   { background: var(--blue-lt);  color: var(--blue);  }
+  .b-gray   { background: var(--gray-lt);  color: var(--gray);  }
+  .step-body {
+    padding: 0 18px 14px 63px;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.85;
+  }
+  .step-body ul { list-style: none; }
+  .step-body li {
+    display: flex;
+    gap: 9px;
+    align-items: flex-start;
+    padding: 1px 0;
+  }
+  .step-body li::before {
+    content: '·';
+    color: #ccc;
+    flex-shrink: 0;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  .em { color: var(--text); font-weight: 700; }
+
+  /* ── NOTE BOXES ── */
+  .note {
+    margin-top: 9px;
+    padding: 8px 13px;
+    font-size: 12px;
+    line-height: 1.7;
+    border-left: 3px solid;
+    border-radius: 0 6px 6px 0;
+  }
+  .n-warn   { background: var(--amber-lt); border-color: #EF9F27; color: var(--amber); }
+  .n-info   { background: var(--blue-lt);  border-color: #378ADD; color: var(--blue);  }
+  .n-danger { background: var(--red-lt);   border-color: #E24B4A; color: var(--red);   }
+  .n-green  {
+    background: var(--green-bg);
+    border-radius: 8px;
+    border: none;
+    padding: 10px 13px;
+    margin-top: 9px;
+    font-size: 12px;
+    color: var(--green);
+    line-height: 1.8;
+  }
+  .n-green .em { color: #085041; }
+
+  /* ── WARN BLOCK ── */
+  .warn-block {
+    background: var(--amber-lt);
+    border: 1px solid #EF9F27;
+    border-radius: 14px;
+    padding: 18px 20px;
+  }
+  .warn-block .wt {
+    font-size: 13px;
+    font-weight: 700;
+    color: #412402;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .warn-icon {
+    width: 20px; height: 20px;
+    background: #EF9F27;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    color: #fff;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+  .warn-block ul { list-style: none; }
+  .warn-block li {
+    font-size: 13px;
+    color: var(--amber);
+    padding: 2px 0;
+    display: flex;
+    gap: 9px;
+    line-height: 1.75;
+  }
+  .warn-block li::before {
+    content: '▶';
+    font-size: 9px;
+    margin-top: 5px;
+    flex-shrink: 0;
+    opacity: .7;
+  }
+  .warn-price {
+    margin-top: 12px;
+    background: rgba(255,255,255,.55);
+    border-radius: 8px;
+    padding: 8px 13px;
+    font-size: 12px;
+    color: #854F0B;
+    font-weight: 500;
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .price-item { display: flex; align-items: center; gap: 6px; }
+  .price-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: #EF9F27;
+  }
+  .price-dot.red { background: #E24B4A; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">MNP 完全ガイド</div>
+  <div class="hero-title">実践前の準備</div>
+  <span class="hero-arrow">↓</span>
+  <div class="hero-title">当日までの流れ</div>
+  <div class="hero-divider"></div>
+  <div class="hero-steps">
+    <div class="hero-step">事前確認・準備</div>
+    <div class="hero-dot"></div>
+    <div class="hero-step">予約・申込み</div>
+    <div class="hero-dot"></div>
+    <div class="hero-step active">当日手続き</div>
+  </div>
+  <div class="hero-sub">初心者でもわかるステップ完全ガイド</div>
+  <div class="hero-phone">
+    <div class="phone-screen">
+      <div class="ph-line" style="width:90%"></div>
+      <div class="ph-line" style="width:70%;opacity:.35"></div>
+      <div class="ph-line" style="width:82%;opacity:.35"></div>
+      <div class="ph-line" style="width:60%;opacity:.35"></div>
+      <div class="ph-btn">MNP予約番号</div>
+    </div>
+    <div class="ph-home"></div>
+  </div>
+</div>
+
+<!-- BODY -->
+<div class="body">
+  <div class="section-label">実践前の準備 ＆ 当日までの流れ</div>
+
+  <!-- 1 -->
+  <div class="step-card">
+    <div class="step-header">
+      <div class="step-num" style="background:var(--green-bg);color:var(--green);">1</div>
+      <div class="step-title">案件可能な日程を送信</div>
+    </div>
+    <div class="step-body">
+      <ul>
+        <li>直近1〜2週間の空き日時を送信する</li>
+        <li>案件は基本的に毎週末および月曜日</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 2 -->
+  <div class="step-card">
+    <div class="step-header">
+      <div class="step-num" style="background:var(--blue-lt);color:var(--blue);">2</div>
+      <div class="step-title">
+        SIM作成 &amp; 予約番号スクショ送付
+        <span class="badge b-warn">実践3日前期日</span>
+      </div>
+    </div>
+    <div class="step-body">
+      <ul>
+        <li>公式LINEに「楽天モバイル作成」と入力</li>
+        <li>開通・MNP予約番号の発行は <span class="em">運営の指示後</span> に行う</li>
+      </ul>
+      <div class="note n-warn">使用予定なく開通すると、その日から利用料が発生するため注意</div>
+      <div style="margin-top:10px;font-size:13px;color:var(--muted);">
+        <span class="em">ポケSIMが必要な場合：</span>申し込み後、LINEにて電話番号・MNP予約番号・期限が届く
+      </div>
+    </div>
+  </div>
+
+  <!-- 3 -->
+  <div class="step-card">
+    <div class="step-header">
+      <div class="step-num" style="background:var(--purple-lt);color:var(--purple);">3</div>
+      <div class="step-title">持ち物の準備</div>
+    </div>
+    <div class="step-body">
+      <ul>
+        <li><span class="em">身分証</span>　本人および利用者全員分（運転免許証・マイナンバーカード）</li>
+        <li><span class="em">クレカ または キャッシュカード</span></li>
+        <li><span class="em">利用者登録の書類</span>　ご家族の身分証原本・住民票 or 戸籍謄本</li>
+      </ul>
+      <div class="note n-info">ビックローブ案件・IIJ案件 → クレカ持参の方のみ参加可能</div>
+      <div class="note n-warn" style="margin-top:6px;">クレカなしの場合 → 当日、代金の立て替えが発生する場合あり</div>
+      <div class="n-green">
+        <span class="em">利用者登録とは？</span><br>
+        三親等以内の家族（曽祖父母・祖父母・父母・子・孫・ひ孫・兄弟姉妹・甥姪・おじ・おば）の身分証を登録すること。登録しても家族への連絡・郵送物はありません。登録すると契約可能な回線数が増えます。
+      </div>
+    </div>
+  </div>
+
+  <!-- 4 -->
+  <div class="step-card">
+    <div class="step-header">
+      <div class="step-num" style="background:var(--pink-lt);color:var(--pink);">4</div>
+      <div class="step-title">
+        委任状
+        <span class="badge b-info">代理契約の場合のみ</span>
+      </div>
+    </div>
+    <div class="step-body">
+      <ul>
+        <li>家族名義で代理契約する場合のみ必要</li>
+        <li>代理契約 = 自分名義のSIMを使い、追加で家族名義分を契約すること</li>
+        <li>家族も実践したい場合は、一度お問い合わせください</li>
+        <li>過去に契約したものがないか再確認の上、事前にお知らせください</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 5 -->
+  <div class="step-card">
+    <div class="step-header">
+      <div class="step-num" style="background:var(--red-lt);color:var(--red);">5</div>
+      <div class="step-title">滞納履歴の確認</div>
+    </div>
+    <div class="step-body">
+      <ul>
+        <li>携帯キャリア・Wi-Fi・クレジットカードの滞納履歴を確認</li>
+        <li>3ヶ月以上の滞納履歴がある場合 → 案件不可の可能性あり</li>
+        <li>現在滞納中の場合 → 完済後に案件可能</li>
+      </ul>
+      <div class="note n-danger">所持しているすべての回線について、滞納履歴の有無を再確認してください</div>
+    </div>
+  </div>
+
+  <!-- 6 -->
+  <div class="step-card">
+    <div class="step-header">
+      <div class="step-num" style="background:var(--gray-lt);color:var(--gray);">6</div>
+      <div class="step-title">
+        SIMロック解除
+        <span class="badge b-gray">必要な方のみ</span>
+      </div>
+    </div>
+    <div class="step-body">
+      <ul>
+        <li>公式LINEに「SIMロック解除」と入力（開通・稼働確認のため）</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- WARN BLOCK -->
+  <div class="warn-block">
+    <div class="wt">
+      <div class="warn-icon">!</div>
+      ポケSIM申請の締め切り・料金
+    </div>
+    <ul>
+      <li>土曜日実践 → 水曜日までに入金と必要回線数の申請</li>
+      <li>日曜日実践 → 木曜日までに入金と必要回線数の申請</li>
+      <li>前日・当日の申請 → 緊急対応費 +1,100円/回線（合計 4,950円/回線）</li>
+    </ul>
+    <div class="warn-price">
+      <div class="price-item"><div class="price-dot"></div>通常料金：3,850円/回線</div>
+      <div class="price-item"><div class="price-dot red"></div>緊急時：4,950円/回線</div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
